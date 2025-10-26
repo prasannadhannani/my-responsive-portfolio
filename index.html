@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jnana Prasanna Dhanani | Portfolio</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for professional aesthetic */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEFCFF;
+        }
+        .section-title {
+            position: relative;
+            padding-bottom: 8px;
+            margin-bottom: 24px;
+            font-weight: 700;
+            color: #1e3a8a; /* Dark Blue */
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #3b82f6; /* Accent Blue */
+            border-radius: 2px;
+        }
+        
+        /* * Hover Effects for Project Cards 
+         * Using direct Tailwind classes and custom CSS for smooth transition
+         */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.15), 0 5px 10px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        /* * Hover Effects for Skill Cards 
+         */
+        .skill-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        /* Skill Card Hover - Generic Lift and Shadow */
+        .skill-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Skill Card Hover - Specific Border Color Changes */
+        .skill-card.languages:hover {
+            border-left-color: #3b82f6; /* Blue 500 */
+        }
+        .skill-card.web:hover {
+            border-left-color: #10b981; /* Green 500 */
+        }
+        .skill-card.data:hover {
+            border-left-color: #ef4444; /* Red 500 */
+        }
+        .skill-card.cloud:hover {
+            border-left-color: #f59e0b; /* Yellow 500 */
+        }
+        .skill-card.certs:hover {
+            border-left-color: #9333ea; /* Purple 500 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar --><header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition">Jnana Prasanna</a>
+            <nav class="space-x-4">
+                <a href="#about" class="text-gray-600 hover:text-blue-600 transition font-medium">About</a>
+                <a href="#skills" class="text-gray-600 hover:text-blue-600 transition font-medium">Skills</a>
+                <a href="#projects" class="text-gray-600 hover:text-blue-600 transition font-medium">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-blue-600 transition font-medium">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (Name, Title, Contact) --><section id="hero" class="bg-white py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-3/5">
+                <p class="text-lg text-blue-600 font-semibold mb-2">Hello, I'm</p>
+                <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-4">Dhanani Jnana Prasanna</h1>
+                <p class="text-2xl text-gray-700 mb-8 font-light">A Computer Science Student</p>
+                <div class="flex space-x-4 mb-6">
+                    <a href="prasannadhanani@gmail.com" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-full shadow-lg transition duration-300">
+                        Email Me
+                    </a>
+                    <a href="#projects" class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-semibold py-3 px-6 rounded-full transition duration-300">
+                        View Projects
+                    </a>
+                </div>
+                <div class="flex space-x-6 text-gray-500 mt-6">
+                    <a href="tel:6281429282" class="flex items-center hover:text-blue-600 transition">
+                        <!-- Phone Icon --><svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        +91 6281429282
+                    </a>
+                    <a href="https://www.linkedin.com/public-profile/settings?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_self_edit_contact-info%3Bu%2FWMZy%2BpR1a5GT31KUKUVg%3D%3D" target="_blank" class="flex items-center hover:text-blue-600 transition">
+                        <!-- LinkedIn Icon --><svg class="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.528-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+            <!-- Professional Image - Changed rounded-full to rounded-xl --><div class="md:w-2/5 mt-10 md:mt-0 flex justify-center">
+                <div class="relative w-64 h-64 rounded-xl overflow-hidden border-4 border-blue-600 p-1 shadow-xl">
+                    <!-- The image is linked directly to the uploaded file name. -->
+                    <img 
+                        src="picture_portfolio.jpg" 
+                        alt="Dhanani Jnana Prasanna Professional Portrait" 
+                        class="w-full h-full object-cover"
+                        onerror="this.onerror=null; this.src='https://placehold.co/256x256/f7f9fb/1e3a8a?text=Jnana+Prasanna'"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl">About Me</h2>
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <p class="text-gray-700 leading-relaxed">
+                   Hello! I'm recent Computer Science Graduate with a strong foundation and practical experience in both low-level programming and full-stack development. I am proficient in C, Python, HTML, CSS, and JavaScript, complemented by knowledge of Data Structures, AI/ML concepts, and SQL. My academic projects and internships demonstrate proven problem-solving and implementation skills. I am seeking a Software Engineer role where I can immediately contribute my skills to build innovative technology solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl">Technical Expertise</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6">
+
+                <!-- Programming Languages -->
+                <div class="skill-card languages p-4 bg-white rounded-lg shadow-md border-l-4 border-blue-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center">
+                        <!-- Icon: Code -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-blue-500"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                        Languages
+                    </h3>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>Python</p>
+                        <p>Java</p>
+                        <p>C</p>
+                    </div>
+                </div>
+
+                <!-- Web Development -->
+                <div class="skill-card web p-4 bg-white rounded-lg shadow-md border-l-4 border-green-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center">
+                        <!-- Icon: Globe -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-green-500"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 0 4 10 15.3 15.3 0 0 0-4 10 15.3 15.3 0 0 0-4-10 15.3 15.3 0 0 0 4-10z"></path></svg>
+                        Web Development
+                    </h3>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>HTML & CSS</p>
+                        <p>JavaScript</p>
+                        <p>Node.js</p>
+                    </div>
+                </div>
+
+                <!-- Data & ML/AI -->
+                <div class="skill-card data p-4 bg-white rounded-lg shadow-md border-l-4 border-red-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center">
+                        <!-- Icon: Brain -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-red-500"><path d="M12 1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2z"></path><path d="M15 8c0 2.21-1.79 4-4 4H9c-2.21 0-4-1.79-4-4"></path><path d="M12 7h.01"></path><path d="M9 7h.01"></path><path d="M12 17c0 2.21-1.79 4-4 4H7c-2.21 0-4-1.79-4-4"></path><path d="M21 17c0 2.21-1.79 4-4 4h-1a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1c2.21 0 4-1.79 4-4"></path><path d="M18 12c0 2.21-1.79 4-4 4h-1c-2.21 0-4-1.79-4-4"></path></svg>
+                        Data / AI/ML
+                    </h3>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>AI / ML Concepts</p>
+                        <p>Data Science</p>
+                        <p>SQL (Database Tool)</p>
+                    </div>
+                </div>
+
+                <!-- Cloud & IoT -->
+                <div class="skill-card cloud p-4 bg-white rounded-lg shadow-md border-l-4 border-yellow-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center">
+                        <!-- Icon: Cloud/IoT Sensor -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-yellow-600"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.213"></path><path d="m16 19-2 2-4-4"></path></svg>
+                        Cloud / IoT
+                    </h3>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>AWS-Cloud Scenarios</p>
+                        <p>Internet of Things (IoT)</p>
+                        <p>Cybersecurity (Cisco)</p>
+                    </div>
+                </div>
+
+                <!-- Certifications & Training -->
+                <div class="skill-card certs p-4 bg-white rounded-lg shadow-md border-l-4 border-purple-500">
+                    <h3 class="font-bold text-lg mb-2 text-gray-800 flex items-center">
+                        <!-- Icon: Diploma/Award -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-purple-600"><path d="M12 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0 2c-4.42 0-8 3.58-8 8v1h16v-1c0-4.42-3.58-8-8-8z"></path></svg>
+                        Certifications
+                    </h3>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p>Wipro Java Full Stack</p>
+                        <p>Cisco Certified Network Associate</p>
+                        <p>Salesforce Developer Trailhead</p>
+                        <p>Guvi Python Developer</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl">Projects & Achievements</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+                <!-- Project 1: Smart Security System -->
+                <div class="project-card bg-white p-6 rounded-lg shadow-xl border border-gray-100">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-xl font-bold text-blue-600 flex items-center">
+                            <!-- Icon: Shield Check for Security -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-3 text-red-500"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                            Smart Security System for Detecting Criminal Activities & Road Accidents
+                        </h3>
+                        <span class="bg-yellow-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md ml-3">
+                            3rd Prize Winner
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-500 mb-4">Final Year Project | Deep Learning & ML</p>
+                    <p class="text-gray-700 mb-4">
+                        A critical project utilizing "MobileNetV2 and LSTM Models" to analyze video footage to identify criminal activities and road accidents in real-time. This project was recognized for its innovation and potential, earning the "3rd Prize for Best Final Year Project" from the CSE Department.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full font-semibold">Deep Learning</span>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full font-semibold">Machine Learning</span>
+                        <span class="inline-block bg-indigo-100 text-indigo-800 text-xs px-3 py-1 rounded-full font-semibold">AI/ML</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Smart Shopping Basket -->
+                <div class="project-card bg-white p-6 rounded-lg shadow-xl border border-gray-100">
+                    <h3 class="text-xl font-bold text-blue-600 mb-3 flex items-center">
+                        <!-- Icon: Shopping Cart for Retail/Automation -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-3 text-teal-500"><circle cx="10" cy="20" r="1"></circle><circle cx="17" cy="20" r="1"></circle><path d="M2.5 2.5h2l4 12h10l2-8h-14"></path><path d="m9 13.5 1.76-2.92"></path></svg>
+                        Smart Range Limit Shopping Basket
+                    </h3>
+                    <p class="text-sm text-gray-500 mb-4">Internship Project @ NIT Warangal</p>
+                    <p class="text-gray-700 mb-4">
+                        A final project completed during the **Industrial Internet of Things** internship at NITW. This involved integrating IoT principles to manage, monitor, and enforce item capacity or range limits within a shopping environment through automation and mechatronics.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="inline-block bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full font-semibold">IIoT</span>
+                        <span class="inline-block bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full font-semibold">Automation</span>
+                        <span class="inline-block bg-teal-100 text-teal-800 text-xs px-3 py-1 rounded-full font-semibold">Mechatronics</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Extra-Curriculars Section -->
+    <section id="education" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-3xl">Academic Background</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- Education Column -->
+                <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Education</h3>
+                    <ul class="space-y-4">
+                        <li class="border-l-4 border-blue-500 pl-4">
+                            <p class="font-semibold text-lg text-gray-900">B.Tech in CSE (2025)</p>
+                            <p class="text-gray-700">Lakireddy Bali Reddy College of Engineering</p>
+                            <p class="text-sm text-gray-500">GPA: 7.79</p>
+                        </li>
+                        <li class="border-l-4 border-blue-500 pl-4">
+                            <p class="font-semibold text-lg text-gray-900">Intermediate - MPC (2019-2021)</p>
+                            <p class="text-gray-700">Sri Kakatiya Jr. College</p>
+                            <p class="text-sm text-gray-500">GPA: 7.96</p>
+                        </li>
+                        <li class="border-l-4 border-blue-500 pl-4">
+                            <p class="font-semibold text-lg text-gray-900">SSC (2018-2019)</p>
+                            <p class="text-gray-700">Ravindra Bharathi High School</p>
+                            <p class="text-sm text-gray-500">GPA: 8.70</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Extra-Curriculars Column -->
+                <div class="bg-white p-6 rounded-lg shadow-xl">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 border-b pb-2">Extra-Curriculars</h3>
+                    <ul class="space-y-4">
+                        <li class="border-l-4 border-orange-500 pl-4">
+                            <p class="font-semibold text-lg text-gray-900">NSS Volunteer</p>
+                            <p class="text-gray-700">Active volunteer at Chandragudem Village, Myalvaram.</p>
+                        </li>
+                        <li class="border-l-4 border-orange-500 pl-4">
+                            <p class="font-semibold text-lg text-gray-900">Sports (Volleyball)</p>
+                            <p class="text-gray-700">Regularly participate in Volleyball.</p>
+                        </li>
+                        <li class="border-l-4 border-orange-500 pl-4">
+                            <p class="font-semibold text-lg text-gray-900">Yoga Practice</p>
+                            <p class="text-gray-700">Practicing yoga to improve physical and mental well-being.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-gray-800 text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-2xl font-bold mb-4">Let's Connect</h3>
+            <div class="space-y-2 mb-6">
+                <p>Email: <a href="prasannadhanani@gmail.com" class="text-blue-400 hover:text-blue-300 transition">prasannadhanani@gmail.com</a></p>
+                <p>Phone: +91 6281429282</p>
+                <p>Location: Vijayawada, 520003</p>
+                <p>LinkedIn: <a href="https://linkedin.com/in/Dhanani Jnana Prasanna" target="_blank" class="text-blue-400 hover:text-blue-300 transition">Dhanani Jnana Prasanna</a></p>
+            </div>
+            <p class="text-sm text-gray-400">&copy; 2025 Dhanani Jnana Prasanna. Built with HTML & Tailwind CSS.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

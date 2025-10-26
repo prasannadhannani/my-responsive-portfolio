@@ -1,0 +1,306 @@
+/* --- Global Setup & Color Palette: Teal and Gold on White --- */
+:root {
+    /* Color Scheme: Teal and Gold */
+    --primary-teal: #008080;   /* Teal for main elements and accents */
+    --accent-gold: #FFD700;    /* Gold for headers and highlights */
+    
+    /* Backgrounds & Text */
+    --light-background: #ffffff; /* Classic White Background */
+    --card-background: #f7f7f7;  /* Off-White/Light Gray for subtle distinction */
+    --text-color: #333333;       /* Deep Gray for superior readability */
+    --secondary-text: #666666;   /* Muted Gray for paragraphs and details */
+    
+    /* Typography */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    
+    /* Other */
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --border-radius: 4px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-background);
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px; /* Slimmed down for better, focused presentation */
+    margin: 0 auto;
+}
+
+a {
+    color: var(--primary-teal);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--accent-gold);
+}
+
+/* --- Header & Navigation (Clean Top Bar) --- */
+.header {
+    background-color: var(--light-background);
+    border-bottom: 3px solid var(--primary-teal);
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.name-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.tagline {
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    margin: 0 0 10px 0;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    padding: 5px 0;
+    position: relative;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--primary-teal);
+}
+
+/* --- Main Content Layout --- */
+main {
+    padding: 2rem 0 4rem;
+}
+
+.section {
+    padding: 2.5rem 0;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--primary-teal);
+    margin-bottom: 1.5rem;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #eeeeee; /* Light divider */
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0; /* Subtle separator */
+    margin: 1.5rem 0;
+}
+
+/* --- Summary / Contact Bar --- */
+.hero-summary {
+    padding-top: 2rem;
+    text-align: center;
+}
+
+.contact-bar {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+.contact-detail {
+    color: var(--secondary-text);
+    font-weight: 500;
+}
+.contact-detail:hover {
+    color: var(--primary-teal);
+}
+
+.summary-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-color);
+}
+
+/* --- Entries (Job/Project/Education) --- */
+.job-entry, .education-entry {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-left: 5px solid var(--accent-gold); /* Gold highlight border */
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s;
+}
+
+.job-entry:hover, .education-entry:hover {
+    box-shadow: 0 4px 15px rgba(0, 128, 128, 0.2); /* Teal shadow on hover */
+}
+
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.1rem;
+}
+
+.company, .institution {
+    color: var(--primary-teal);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.dates {
+    color: var(--secondary-text);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.achievement-tag {
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-style: normal;
+}
+
+.bullet-list, .cert-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.bullet-list li, .cert-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    color: var(--secondary-text);
+}
+.bullet-list li::before, .cert-list li::before {
+    content: '→'; /* Clean, modern bullet */
+    position: absolute;
+    left: 0;
+    color: var(--primary-teal);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* --- Skills & Training Grid --- */
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+}
+.skill-pill {
+    background-color: var(--card-background);
+    border: 1px solid var(--primary-teal);
+    color: var(--text-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.skill-pill:hover {
+    background-color: var(--primary-teal);
+    color: var(--light-background);
+    border-color: var(--primary-teal);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--card-background);
+    color: var(--secondary-text);
+    padding: 1.5rem 0;
+    font-size: 0.8rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    color: var(--secondary-text);
+    margin-left: 15px;
+}
+
+.contact-links a:hover {
+    color: var(--primary-teal);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    nav {
+        margin-top: 1rem;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .name-title {
+        font-size: 1.5rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+        text-align: center;
+    }
+    .training-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-bar {
+        flex-direction: column;
+        gap: 8px;
+    }
+    .footer .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .contact-links {
+        margin-top: 10px;
+    }
+}
